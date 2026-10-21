@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:netherrack",
+  "result": {
+    "id": "granules:netherrack_tiles",
+    "count": 1
+  }
+}

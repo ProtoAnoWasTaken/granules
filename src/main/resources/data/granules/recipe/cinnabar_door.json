@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:cinnabar_bricks",
+    "C": "minecraft:polished_cinnabar"
+  },
+  "result": {
+    "id": "granules:cinnabar_door",
+    "count": 3
+  }
+}

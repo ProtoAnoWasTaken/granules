@@ -123,6 +123,9 @@ public final class GranulesEnchantments {
         int destroyed = 0;
         try {
             for (BlockPos target : targets) {
+                if (radius > 0 && (level.getBlockState(target).hasBlockEntity() || level.getBlockEntity(target) != null)) {
+                    continue;
+                }
                 if (player.gameMode.destroyBlock(target)) {
                     destroyed++;
                 }

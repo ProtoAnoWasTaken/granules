@@ -1,5 +1,6 @@
 package com.protoano.granules.entity;
 
+import com.protoano.granules.damage.GranulesDamage;
 import com.protoano.granules.sound.GranulesSounds;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,7 +41,7 @@ public final class AmethystDamageTicker {
 				continue;
 			}
 			LivingEntity target = delayedDamage.target();
-			target.hurtOrSimulate(target.damageSources().magic(), delayedDamage.damage());
+			target.hurtOrSimulate(GranulesDamage.AMETHYST_ECHO.source(target.level(), target.damageSources().magic()), delayedDamage.damage());
 			if (target.level() instanceof ServerLevel level) {
 				level.playSound(
 					null,

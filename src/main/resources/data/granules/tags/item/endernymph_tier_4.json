@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:netherite_ingot",
+    "minecraft:totem_of_undying",
+    "minecraft:heart_of_the_sea"
+  ]
+}

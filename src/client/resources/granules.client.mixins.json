@@ -42,7 +42,13 @@
     "RecipeBookKnowledgeTomeMixin",
     "WorldCreationUiStateMixin",
     "AdvancementTabMixin",
-    "NorthCompassMixin"
+    "NorthCompassMixin",
+    "EndernymphSoundPitchMixin",
+    "MoonAnomalyMixin",
+    "ArmorCamouflageStateMixin",
+    "ArmorCamouflageRendererMixin",
+    "ArmorCamouflageEquipmentMixin",
+    "OuterEndMusicMixin"
   ],
   "injectors": {
     "defaultRequire": 1

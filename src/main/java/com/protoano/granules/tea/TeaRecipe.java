@@ -88,6 +88,12 @@ public record TeaRecipe(ShapelessRecipe delegate) implements CraftingRecipe {
     }
 
     private static SlotDisplay waterDisplay(SlotDisplay display) {
+        if (display instanceof SlotDisplay.WithRemainder wrapped) {
+            return waterDisplay(wrapped.input());
+        }
+        if (display instanceof SlotDisplay.Composite composite) {
+            return new SlotDisplay.Composite(composite.contents().stream().map(TeaRecipe::waterDisplay).toList());
+        }
         if (display instanceof SlotDisplay.ItemSlotDisplay item && item.item().value() == Items.POTION) {
             return new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromNonEmptyStack(PotionContents.createItemStack(Items.POTION, Potions.WATER)));
         }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "granules:block/calcite_bricks",
+    "side": "granules:block/calcite_bricks",
+    "top": "granules:block/calcite_bricks"
+  }
+}

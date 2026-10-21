@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_trapdoor_bottom",
+  "textures": {
+    "texture": {
+      "sprite": "minecraft:block/glass",
+      "force_translucent": true
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.protoano.granules.entity;
 
+import com.protoano.granules.damage.GranulesDamage;
 import com.protoano.granules.advancement.GranulesAdvancements;
 import com.protoano.granules.GranulesMod;
 import com.protoano.granules.block.MoverBlock;
@@ -1571,7 +1572,7 @@ public class MoverEntity extends Entity {
 				this.discard();
 				return;
 			}
-			entity.hurtServer(level, level.damageSources().anvil(this), (float) Math.max(1.0D, speed * 8.0D));
+			entity.hurtServer(level, GranulesDamage.MOVING_BLOCK.source(level, level.damageSources().anvil(this)), (float) Math.max(1.0D, speed * 8.0D));
 			entity.push(
 				this.direction.getStepX() * speed,
 				this.direction.getStepY() * speed,

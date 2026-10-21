@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "granules:block/bronze_spewer"
+    },
+    "facing=east": {
+      "model": "granules:block/bronze_spewer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "granules:block/bronze_spewer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "granules:block/bronze_spewer",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "granules:block/bronze_spewer",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "granules:block/bronze_spewer",
+      "x": 90
+    }
+  }
+}

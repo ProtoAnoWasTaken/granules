@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "granules:bronze_rail",
+    "granules:blaze_rail",
+    "granules:breeze_rail"
+  ]
+}

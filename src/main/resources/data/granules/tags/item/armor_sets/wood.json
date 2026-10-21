@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "granules:wooden_chestplate",
+    "granules:wooden_guards",
+    "granules:wooden_clogs",
+    "granules:oak_crown",
+    "granules:spruce_crown",
+    "granules:birch_crown",
+    "granules:jungle_crown",
+    "granules:acacia_crown",
+    "granules:dark_oak_crown",
+    "granules:mangrove_crown",
+    "granules:cherry_crown",
+    "granules:pale_oak_crown"
+  ]
+}

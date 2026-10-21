@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "granules:sandstone_door",
+    "granules:red_sandstone_door",
+    "granules:smooth_stone_door",
+    "granules:diorite_door",
+    "granules:andesite_door",
+    "granules:granite_door",
+    "granules:tuff_door",
+    "granules:cobbled_deepslate_door",
+    "granules:deepslate_door",
+    "granules:sulfur_door",
+    "granules:cinnabar_door",
+    "granules:cobblestone_door",
+    "granules:mossy_cobblestone_door",
+    "granules:netherrack_door",
+    "granules:nether_brick_door",
+    "granules:end_stone_door"
+  ]
+}

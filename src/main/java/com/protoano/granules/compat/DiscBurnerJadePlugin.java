@@ -19,6 +19,7 @@ public class DiscBurnerJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         registration.registerEntityDataProvider(KillerRabbitJadeProvider.INSTANCE, Rabbit.class);
+        NymphJadeData.register(registration);
         registration.registerBlockDataProvider(new IServerDataProvider<BlockAccessor>() {
             @Override
             public void appendServerData(CompoundTag data, BlockAccessor accessor) {

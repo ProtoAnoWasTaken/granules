@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBC",
+    "BTB",
+    "BBB"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "granules:bronze_bullion",
+    "T": "minecraft:trapped_chest"
+  },
+  "result": {
+    "id": "granules:bronze_coffer",
+    "count": 1
+  }
+}

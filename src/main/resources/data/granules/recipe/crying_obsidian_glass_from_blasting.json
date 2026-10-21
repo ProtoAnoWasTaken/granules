@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 400,
+  "experience": 0.1,
+  "ingredient": "minecraft:crying_obsidian",
+  "result": {
+    "id": "granules:crying_obsidian_glass"
+  }
+}

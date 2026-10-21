@@ -1,0 +1,7 @@
+{
+  "parent": "granules:item/door_3d",
+  "textures": {
+    "bottom": "granules:block/netherrack_door_bottom",
+    "top": "granules:block/netherrack_door_top"
+  }
+}

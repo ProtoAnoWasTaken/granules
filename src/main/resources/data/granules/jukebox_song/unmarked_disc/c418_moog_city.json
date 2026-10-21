@@ -1,0 +1,8 @@
+{
+  "sound_event": "granules:unmarked_disc.c418_moog_city",
+  "description": {
+    "translate": "music.granules.moog_city"
+  },
+  "length_in_seconds": 160.0,
+  "comparator_output": 1
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "granules:bronze_sword",
+    "granules:bronze_pickaxe",
+    "granules:bronze_axe",
+    "granules:bronze_shovel",
+    "granules:bronze_hoe",
+    "granules:bronze_spear"
+  ]
+}

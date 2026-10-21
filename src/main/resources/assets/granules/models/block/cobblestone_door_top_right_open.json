@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "granules:block/cobblestone_door_bottom",
+    "top": "granules:block/cobblestone_door_top"
+  }
+}

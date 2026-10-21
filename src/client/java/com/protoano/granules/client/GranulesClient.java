@@ -46,6 +46,13 @@ public class GranulesClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+        MoonAnomalyClient.initialize();
+        ArmorSetTooltips.initialize();
+        EntityRendererRegistry.register(net.minecraft.world.entity.EntityTypes.ENDERMAN, GranulesEndermanRenderer::new);
+        EntityRendererRegistry.register(com.protoano.granules.nymph.EndernymphContent.ENTITY, EndernymphRenderer::new);
+        EntityRendererRegistry.register(com.protoano.granules.bronze.BronzeContent.ENTITY, BronzeRenderer::new);
+        EntityRendererRegistry.register(com.protoano.granules.minister.MinisterContent.ENTITY, MinisterRenderer::new);
+        EntityRendererRegistry.register(com.protoano.granules.stalker.StalkerContent.ENTITY, StalkerRenderer::new);
         GraveGhostRenderer.initialize();
         AspenClient.initialize();
         ChorusClient.initialize();

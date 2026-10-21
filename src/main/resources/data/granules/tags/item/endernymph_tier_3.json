@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:netherite_scrap",
+    "minecraft:shulker_shell",
+    "minecraft:echo_shard",
+    "minecraft:dragon_breath",
+    "minecraft:breeze_rod",
+    "granules:throbbing_obsidian"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "granules:item/door_3d",
+  "textures": {
+    "bottom": "granules:block/mossy_cobblestone_door_bottom",
+    "top": "granules:block/mossy_cobblestone_door_top"
+  }
+}

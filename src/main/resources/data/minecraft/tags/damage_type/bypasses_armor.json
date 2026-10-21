@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "granules:billow",
+    "granules:endernymph_bite",
+    "granules:crystal_beam",
+    "granules:amethyst_echo",
+    "granules:minister_water"
+  ]
+}

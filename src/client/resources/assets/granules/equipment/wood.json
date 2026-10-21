@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "granules:wood_layer_1"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "granules:wood_layer_2"
+      }
+    ]
+  }
+}

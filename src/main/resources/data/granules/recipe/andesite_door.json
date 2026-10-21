@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:polished_andesite",
+    "C": "minecraft:polished_andesite"
+  },
+  "result": {
+    "id": "granules:andesite_door",
+    "count": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:polished_diorite",
+    "C": "minecraft:polished_diorite"
+  },
+  "result": {
+    "id": "granules:diorite_door",
+    "count": 3
+  }
+}

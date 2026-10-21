@@ -137,7 +137,7 @@ public class FletchersArrowRenderer extends EntityRenderer<FletchersArrowEntity,
 		EntityRenderState.LeashState leash = new EntityRenderState.LeashState();
 		leash.offset = Vec3.ZERO;
 		leash.start = entity.getPosition(partialTicks);
-		net.minecraft.world.item.Item tetherWeapon = entity.getWeaponItem().is(net.minecraft.world.item.Items.CROSSBOW)
+		net.minecraft.world.item.Item tetherWeapon = entity.isFiredFromCrossbow()
 			? net.minecraft.world.item.Items.CROSSBOW
 			: net.minecraft.world.item.Items.BOW;
 		leash.end = owner.getPosition(partialTicks).add(owner.getHandHoldingItemAngle(tetherWeapon));

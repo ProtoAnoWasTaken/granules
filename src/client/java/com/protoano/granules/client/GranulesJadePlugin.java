@@ -43,6 +43,7 @@ public class GranulesJadePlugin implements IWailaPlugin {
 
 	@Override
 	public void registerClient(IWailaClientRegistration registration) {
+        NymphJadeComponents.register(registration);
 		registration.registerEntityComponent(KillerRabbitJadeComponentProvider.INSTANCE, Rabbit.class);
 		registration.registerBlockComponent(new DiscBurnerJadeProvider(), com.protoano.granules.disc.DiscBurnerBlock.class);
 		registration.registerBlockComponent(PLANTER_GROWTH_PROVIDER, PlanterBlock.class);

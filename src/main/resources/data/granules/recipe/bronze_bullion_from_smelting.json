@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "granules:bronze_rod",
+  "result": {
+    "id": "granules:bronze_bullion"
+  },
+  "cookingtime": 200,
+  "experience": 0.7
+}

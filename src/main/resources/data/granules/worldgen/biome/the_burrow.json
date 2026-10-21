@@ -78,7 +78,8 @@
       "minecraft:patch_sugar_cane",
       "minecraft:patch_firefly_bush_near_water",
       "granules:old_world_roses",
-      "granules:burrow_surface"
+      "granules:burrow_surface",
+      "granules:obsidian_stratum"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -51,7 +51,12 @@ tasks.register("generateRecipeUnlocks") {
                     }
                 }
             }
-            ingredients = ingredients.flatten().unique()
+            ingredients = ingredients.collect { ingredient ->
+                if (ingredient instanceof Map && ingredient["fabric:type"] == "fabric:components") {
+                    return ingredient.base
+                }
+                return ingredient
+            }.flatten().unique()
             if (ingredients.isEmpty() || ingredients.any { !(it instanceof String) }) {
                 throw new GradleException("Recipe ${id} needs an explicit ingredient discovery rule")
             }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "granules:block/bronze_coffer"
+    },
+    "open=true": {
+      "model": "granules:block/bronze_coffer_open"
+    }
+  }
+}

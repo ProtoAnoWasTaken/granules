@@ -3,8 +3,10 @@
   "generator": {
     "type": "minecraft:noise",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "granules:the_burrow"
+      "type": "granules:burrow",
+      "surface": "granules:the_burrow",
+      "stratum": "granules:obsidian_stratum",
+      "deep_dark": "minecraft:deep_dark"
     },
     "settings": "granules:the_burrow"
   }

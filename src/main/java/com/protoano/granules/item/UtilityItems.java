@@ -13,6 +13,16 @@ public final class UtilityItems {
     public static final GildedTongsItem TONGS = registerTongs();
     public static final IronLockItem IRON_LOCK = registerLock();
 
+    public static final Item COOKED_TROPICAL_FISH = register("cooked_tropical_fish", properties -> new Item(properties.food(net.minecraft.world.food.Foods.COOKED_MUTTON)));
+    public static final Item OBSIDIAN_COMPASS = register("obsidian_compass", ObsidianCompassItem::new);
+    public static final WrenchItem WRENCH = register("wrench", WrenchItem::new);
+    public static final CharterItem CHARTER = register("charter", CharterItem::new);
+
+    private static <T extends Item> T register(String name, java.util.function.Function<Item.Properties, T> factory) {
+        var id = Identifier.fromNamespaceAndPath("granules", name);
+        return Registry.register(BuiltInRegistries.ITEM, id, factory.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
+    }
+
     private UtilityItems() {
     }
 
@@ -27,13 +37,21 @@ public final class UtilityItems {
     }
 
     public static void initialize() {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
+            entries.insertAfter(net.minecraft.world.item.Items.COOKED_SALMON, COOKED_TROPICAL_FISH);
+        });
         PaintingLocks.initialize();
         StateLocks.initialize();
         EntityLocks.initialize();
         net.minecraft.world.level.block.DispenserBlock.registerBehavior(IRON_LOCK, new IronLockDispenseBehavior());
+        WrenchItem.initialize();
+        CharterItem.initialize();
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+            entries.insertAfter(net.minecraft.world.item.Items.COMPASS, OBSIDIAN_COMPASS);
             entries.accept(TONGS);
             entries.accept(IRON_LOCK);
+            entries.accept(WRENCH);
+            entries.accept(CHARTER);
         });
     }
 }

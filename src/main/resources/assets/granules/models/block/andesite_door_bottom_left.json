@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "granules:block/andesite_door_bottom",
+    "top": "granules:block/andesite_door_top"
+  }
+}

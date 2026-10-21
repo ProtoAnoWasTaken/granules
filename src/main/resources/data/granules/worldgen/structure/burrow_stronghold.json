@@ -1,6 +1,6 @@
 {
   "type": "granules:burrow_stronghold",
-  "biomes": "granules:the_burrow",
+  "biomes": "#granules:has_burrow_stronghold",
   "spawn_overrides": {},
   "step": "underground_structures",
   "terrain_adaptation": "bury"

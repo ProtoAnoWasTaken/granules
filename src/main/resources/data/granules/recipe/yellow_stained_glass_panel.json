@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "granules_glass_panels",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:yellow_stained_glass_pane"
+  },
+  "result": {
+    "id": "granules:yellow_stained_glass_panel",
+    "count": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "granules:cobblestone_brick_wall",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "granules:mossy_cobblestone_brick_wall"
+  }
+}

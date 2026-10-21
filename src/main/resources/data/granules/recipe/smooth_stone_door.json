@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:smooth_stone",
+    "C": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "granules:smooth_stone_door",
+    "count": 3
+  }
+}

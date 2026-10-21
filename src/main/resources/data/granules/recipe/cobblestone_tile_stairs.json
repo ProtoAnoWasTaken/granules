@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "granules:cobblestone_tiles"
+  },
+  "result": {
+    "id": "granules:cobblestone_tile_stairs",
+    "count": 4
+  }
+}

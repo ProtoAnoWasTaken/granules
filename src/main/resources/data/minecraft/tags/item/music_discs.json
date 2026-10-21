@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "granules:unmarked_disc"
+    "granules:unmarked_disc",
+    "granules:music_disc_eleven"
   ]
 }

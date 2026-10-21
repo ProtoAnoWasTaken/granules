@@ -47,6 +47,10 @@ public final class DiscContent {
     private static volatile BlankColors blankColors;
     public static final Item DISC = Registry.register(BuiltInRegistries.ITEM, id("unmarked_disc"),
         new UnmarkedDiscItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("unmarked_disc"))).stacksTo(1)));
+    public static final ResourceKey<JukeboxSong> ELEVEN_SONG = ResourceKey.create(Registries.JUKEBOX_SONG, id("eleven"));
+    public static final Item ELEVEN = Registry.register(BuiltInRegistries.ITEM, id("music_disc_eleven"),
+        new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id("music_disc_eleven")))
+            .stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ELEVEN_SONG)));
     public static final Block BURNER = Registry.register(BuiltInRegistries.BLOCK, id("disc_burner"),
         new DiscBurnerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUKEBOX).setId(ResourceKey.create(Registries.BLOCK, id("disc_burner")))));
     public static final Item BURNER_ITEM = Registry.register(BuiltInRegistries.ITEM, id("disc_burner"),
@@ -106,7 +110,7 @@ public final class DiscContent {
             var id = song.key().identifier();
             var sound = song.value().soundEvent().value().location();
             boolean bundled = id.getNamespace().equals("granules") && id.getPath().startsWith("unmarked_disc/");
-            if ((bundled || KnownMusic.isMusic(sound)) && song.value().lengthInSeconds() > 0
+            if (!id.equals(ELEVEN_SONG.identifier()) && (bundled || KnownMusic.isMusic(sound)) && song.value().lengthInSeconds() > 0
                 && Float.isFinite(song.value().lengthInSeconds())) {
                 songs.put(sound.toString(), song);
             }

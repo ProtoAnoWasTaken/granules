@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "granules:fur_boots"
+    "granules:fur_boots",
+    "granules:bronze_boots",
+    "granules:wooden_clogs"
   ]
 }

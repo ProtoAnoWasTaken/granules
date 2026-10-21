@@ -48,7 +48,27 @@ public abstract class GranulesSplashMixin implements SplashReroller {
         "That was when I ruled the land...",
         "Chicken jockey!",
         "Nothing built can last forever.",
-        "The most fun you can have in an app!"
+        "The most fun you can have in an app!",
+        "What will you build?",
+        "(DO NOT RESEARCH)",
+        "Granuales!",
+        "Knows some things only certain people know!",
+        "The good and Christmas gift!",
+        "The greatest gift!",
+        "The Christmas gift!",
+        "The Halloween gift...?",
+        "What the heck kinda gift is that?!",
+        "In your walls!",
+        "Manual breathing!",
+        "Welcome to the channel, everyone!",
+        "Meet me in the Burrow, I want to see you.",
+        "I'm in the Burrow. Let's hook up!",
+        "Holy Hand Grenade!",
+        "Lunacy!",
+        "Starwatcher!",
+        "Darkhawk!",
+        "Don't look at the moon...",
+        "That's no moon."
     );
 
     @Inject(method = "apply(Ljava/util/List;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("TAIL"))

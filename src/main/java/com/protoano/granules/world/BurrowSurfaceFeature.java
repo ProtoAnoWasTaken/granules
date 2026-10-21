@@ -22,7 +22,7 @@ public final class BurrowSurfaceFeature extends Feature<NoneFeatureConfiguration
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
-        BlockPos origin = context.origin();
+        BlockPos origin = new BlockPos(context.origin().getX() & ~15, context.origin().getY(), context.origin().getZ() & ~15);
         long region = ((long)(origin.getX() >> 6) * 341873128712L) ^ ((long)(origin.getZ() >> 6) * 132897987541L);
         boolean forest = (region & 3L) != 0L;
         int trees = forest ? 4 + random.nextInt(6) : random.nextInt(3);

@@ -27,7 +27,10 @@ public final class StateLocks {
             || block instanceof EyeblossomBlock || block instanceof FlowerPotBlock || block instanceof CoralBlock
             || block instanceof BaseCoralPlantTypeBlock || block instanceof PlanterBlock || block instanceof SculkCatalystBlock
             || block instanceof HopperBlock || block instanceof RepeaterBlock || block instanceof TurtleEggBlock
-            || block instanceof SnifferEggBlock || block instanceof FrogspawnBlock;
+            || block instanceof SnifferEggBlock || block instanceof FrogspawnBlock
+            || block instanceof com.protoano.granules.nymph.InfestedObsidianBlock
+            || block instanceof com.protoano.granules.block.ExperienceBankBlock
+            || block instanceof com.protoano.granules.bronze.BronzeAirBlock && block.getDescriptionId().equals("block.granules.bronze_billow");
     }
 
     public static boolean locked(BlockState state) {
@@ -72,6 +75,9 @@ public final class StateLocks {
         }
         level.playSound(null, pos, locked ? GranulesSounds.LOCK : GranulesSounds.UNLOCK, SoundSource.BLOCKS, 1.0F, 1.0F);
         if (!locked) {
+            if (state.getBlock() instanceof com.protoano.granules.nymph.InfestedObsidianBlock) {
+                level.scheduleTick(pos, state.getBlock(), com.protoano.granules.nymph.InfestedObsidianBlock.INTERVAL);
+            }
             if (state.getBlock() instanceof SnifferEggBlock || state.getBlock() instanceof FrogspawnBlock) {
                 updated.onPlace(level, pos, Blocks.AIR.defaultBlockState(), false);
             } else if (state.getBlock() instanceof RepeaterBlock || state.getBlock() instanceof EyeblossomBlock || state.getBlock() instanceof SculkCatalystBlock

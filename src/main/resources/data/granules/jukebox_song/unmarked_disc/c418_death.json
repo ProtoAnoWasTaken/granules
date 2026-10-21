@@ -1,0 +1,8 @@
+{
+  "sound_event": "granules:unmarked_disc.c418_death",
+  "description": {
+    "translate": "music.granules.death"
+  },
+  "length_in_seconds": 41.5,
+  "comparator_output": 1
+}

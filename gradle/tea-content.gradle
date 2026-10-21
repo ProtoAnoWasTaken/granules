@@ -2,8 +2,8 @@ import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 def teaResources = layout.buildDirectory.dir("generated/tea-resources")
-def vanillaAssets = file("../26.2_assets")
-def vanillaData = file("../26.2_minecraft")
+def vanillaAssets = file("../../26.2_assets")
+def vanillaData = file("../../26.2_minecraft")
 
 sourceSets.main.resources.srcDir(teaResources)
 
@@ -60,7 +60,13 @@ tasks.register("generateTeaResources") {
         writeJson("assets/granules/models/item/tea.json", [parent: "minecraft:item/generated", textures: [layer0: "granules:item/tea_overlay", layer1: "granules:item/tea"]])
         drinks.each { name, drink ->
             writeJson("assets/granules/items/${name}.json", [model: [type: "minecraft:model", model: "granules:item/tea", tints: [[type: "minecraft:constant", value: drink.color - 16777216]]]])
-            writeJson("data/granules/recipe/${name}.json", [type: "granules:tea", category: "misc", ingredients: drink.ingredients, result: [id: "granules:${name}", count: 1]])
+            def ingredients = drink.ingredients.collect { ingredient ->
+                if (ingredient == "minecraft:potion") {
+                    return ["fabric:type": "fabric:components", base: "minecraft:potion", components: ["minecraft:potion_contents": [potion: "minecraft:water"]]]
+                }
+                return ingredient
+            }
+            writeJson("data/granules/recipe/${name}.json", [type: "granules:tea", category: "misc", ingredients: ingredients, result: [id: "granules:${name}", count: 1]])
             def ingredient = drink.ingredients[0]
             writeJson("data/granules/advancement/recipes/misc/${name}.json", [parent: "minecraft:recipes/root", criteria: [has_ingredient: [trigger: "minecraft:inventory_changed", conditions: [items: [[items: ingredient]]]], has_the_recipe: [trigger: "minecraft:recipe_unlocked", conditions: [recipe: "granules:${name}"]]], requirements: [["has_ingredient", "has_the_recipe"]], rewards: [recipes: ["granules:${name}"]]])
         }

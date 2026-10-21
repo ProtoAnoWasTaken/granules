@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "granules:block/netherrack_tile_slab"
+    },
+    "type=double": {
+      "model": "granules:block/netherrack_tiles"
+    },
+    "type=top": {
+      "model": "granules:block/netherrack_tile_slab_top"
+    }
+  }
+}

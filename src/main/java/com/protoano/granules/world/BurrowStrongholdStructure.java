@@ -25,7 +25,7 @@ public final class BurrowStrongholdStructure extends Structure {
 
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        BlockPos position = context.chunkPos().getWorldPosition().atY(32);
+        BlockPos position = context.chunkPos().getWorldPosition().atY(inStratum(context) ? -32 : 32);
         return Optional.of(new GenerationStub(position, builder -> generatePieces(builder, context)));
     }
 
@@ -51,8 +51,14 @@ public final class BurrowStrongholdStructure extends Structure {
         } finally {
             GENERATING.remove();
         }
-        int offset = 44 - builder.getBoundingBox().maxY();
+        int ceiling = inStratum(context) ? -12 : 44;
+        int offset = ceiling - builder.getBoundingBox().maxY();
         builder.offsetPiecesVertically(offset);
+    }
+
+    private static boolean inStratum(GenerationContext context) {
+        return context.biomeSource().getNoiseBiome(context.chunkPos().x() * 4, -8, context.chunkPos().z() * 4,
+            context.randomState().sampler()).is(com.protoano.granules.obsidian.ObsidianContent.STRATUM);
     }
 
     @Override

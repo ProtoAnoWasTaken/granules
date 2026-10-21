@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:sandstone",
+    "C": "minecraft:sandstone"
+  },
+  "result": {
+    "id": "granules:sandstone_door",
+    "count": 3
+  }
+}

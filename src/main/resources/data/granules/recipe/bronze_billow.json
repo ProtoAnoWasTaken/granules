@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BIB",
+    "BRB",
+    "BBB"
+  ],
+  "key": {
+    "B": "granules:bronze_bullion",
+    "I": "minecraft:iron_bars",
+    "R": "minecraft:breeze_rod"
+  },
+  "result": {
+    "id": "granules:bronze_billow",
+    "count": 1
+  }
+}

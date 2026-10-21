@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "granules:the_burrow",
+    "granules:obsidian_stratum",
+    "minecraft:deep_dark"
+  ]
+}

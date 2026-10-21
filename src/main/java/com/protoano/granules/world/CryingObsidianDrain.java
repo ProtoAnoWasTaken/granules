@@ -1,6 +1,9 @@
 package com.protoano.granules.world;
 
 import com.protoano.granules.sound.GranulesSounds;
+import com.protoano.granules.obsidian.ObsidianContent;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.level.block.state.BlockState;
 import com.protoano.granules.access.ServerPlayerGameModeAccess;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -33,7 +36,7 @@ public final class CryingObsidianDrain {
 			activePlayers.put(id, true);
 			ServerPlayerGameModeAccess gameMode = (ServerPlayerGameModeAccess) player.gameMode;
 			BlockPos pos = gameMode.granules$getDestroyPos();
-			if (!gameMode.granules$isDestroyingBlock() || pos == null || !player.level().getBlockState(pos).is(Blocks.CRYING_OBSIDIAN) || !hasAllowedPickaxe(player.getMainHandItem())) {
+			if (!gameMode.granules$isDestroyingBlock() || pos == null || !canDrain(player.level().getBlockState(pos), player.getMainHandItem())) {
 				PROGRESS.remove(id);
 				continue;
 			}
@@ -47,8 +50,10 @@ public final class CryingObsidianDrain {
 				PROGRESS.put(id, new Progress(player.level(), pos.immutable(), ticks));
 				continue;
 			}
-			player.level().levelEvent(2001, pos, Block.getId(Blocks.CRYING_OBSIDIAN.defaultBlockState()));
-			player.level().setBlockAndUpdate(pos, Blocks.OBSIDIAN.defaultBlockState());
+			BlockState state = player.level().getBlockState(pos);
+            player.level().levelEvent(2001, pos, Block.getId(state));
+            Block replacement = state.is(ObsidianContent.THROBBING) ? Blocks.CRYING_OBSIDIAN : Blocks.OBSIDIAN;
+            player.level().setBlockAndUpdate(pos, replacement.defaultBlockState());
 			player.level().playSound(null, pos, GranulesSounds.OBSIDIAN_DRAIN, SoundSource.BLOCKS, 1.0F, 1.0F);
 			PROGRESS.remove(id);
 		}
@@ -59,6 +64,13 @@ public final class CryingObsidianDrain {
 			}
 		}
 	}
+
+    private static boolean canDrain(BlockState state, ItemStack stack) {
+        if (state.is(ObsidianContent.THROBBING)) {
+            return stack.is(ItemTags.PICKAXES) && !stack.isCorrectToolForDrops(state);
+        }
+        return state.is(Blocks.CRYING_OBSIDIAN) && hasAllowedPickaxe(stack);
+    }
 
 	private static boolean hasAllowedPickaxe(ItemStack stack) {
 		return stack.is(Items.STONE_PICKAXE) || stack.is(Items.COPPER_PICKAXE) || stack.is(Items.IRON_PICKAXE);

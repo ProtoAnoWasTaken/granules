@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "granules:cobblestone_brick_wall",
+    "granules:cobblestone_tile_wall",
+    "granules:netherrack_brick_wall",
+    "granules:netherrack_tile_wall",
+    "granules:calcite_brick_wall",
+    "granules:calcite_tile_wall",
+    "granules:mossy_cobblestone_brick_wall",
+    "granules:mossy_cobblestone_tile_wall"
+  ]
+}

@@ -5,6 +5,14 @@
     "granules:echo_brick_stairs",
     "granules:polished_amethyst_stairs",
     "granules:amethyst_brick_stairs",
-    "granules:chorus_mosaic_stairs"
+    "granules:chorus_mosaic_stairs",
+    "granules:cobblestone_brick_stairs",
+    "granules:cobblestone_tile_stairs",
+    "granules:netherrack_brick_stairs",
+    "granules:netherrack_tile_stairs",
+    "granules:calcite_brick_stairs",
+    "granules:calcite_tile_stairs",
+    "granules:mossy_cobblestone_brick_stairs",
+    "granules:mossy_cobblestone_tile_stairs"
   ]
 }

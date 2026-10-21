@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "granules:block/bronze_billow"
+    },
+    "facing=east": {
+      "model": "granules:block/bronze_billow",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "granules:block/bronze_billow",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "granules:block/bronze_billow",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "granules:block/bronze_billow",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "granules:block/bronze_billow",
+      "x": 90
+    }
+  }
+}

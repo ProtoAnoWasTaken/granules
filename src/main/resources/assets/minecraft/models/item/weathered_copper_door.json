@@ -1,0 +1,7 @@
+{
+  "parent": "granules:item/door_3d",
+  "textures": {
+    "bottom": "minecraft:block/weathered_copper_door_bottom",
+    "top": "minecraft:block/weathered_copper_door_top"
+  }
+}

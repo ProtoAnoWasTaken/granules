@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "granules:calcite_bricks"
+  },
+  "result": {
+    "id": "granules:calcite_brick_slab",
+    "count": 6
+  }
+}

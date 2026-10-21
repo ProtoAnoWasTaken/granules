@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:polished_granite",
+    "C": "minecraft:polished_granite"
+  },
+  "result": {
+    "id": "granules:granite_door",
+    "count": 3
+  }
+}

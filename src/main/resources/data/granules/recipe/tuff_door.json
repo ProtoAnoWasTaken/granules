@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:polished_tuff",
+    "C": "minecraft:polished_tuff"
+  },
+  "result": {
+    "id": "granules:tuff_door",
+    "count": 3
+  }
+}

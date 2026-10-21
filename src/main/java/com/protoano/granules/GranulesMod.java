@@ -169,7 +169,10 @@ public class GranulesMod implements ModInitializer {
 	public static final SoundEvent ENDER_RADAR_ENTERED = registerSoundEvent("ender_radar.entered");
 	public static final SoundEvent ENDER_RADAR_ACTIVE = registerSoundEvent("ender_radar.active");
 	public static final SoundEvent HARD_HAT_BLOCK = registerSoundEvent("hard_hat.block");
+	public static final SoundEvent WRENCH_ROTATES = registerSoundEvent("item.wrench_rotates");
 	public static final SoundEvent BURROW_MUSIC = registerSoundEvent("music.the_burrow");
+	public static final SoundEvent OUTER_END_MUSIC = registerSoundEvent("music.outer_end");
+	public static final SoundEvent ELEVEN_MUSIC = registerSoundEvent("music.eleven");
 	public static final SoundEvent EAT_YOUR_POTATOES_MUSIC = registerSoundEvent("music.eat_your_potatoes");
 	public static final SoundEvent WORLD_OF_SYNTHESIS_MUSIC = registerSoundEvent("music.world_of_synthesis");
 	public static final SoundEvent FOR_THE_SAKE_OF_MAKING_GAMES_MUSIC = registerSoundEvent("music.for_the_sake_of_making_games");
@@ -338,6 +341,10 @@ public class GranulesMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+        com.protoano.granules.block.GlassPanelContent.initialize();
+        com.protoano.granules.world.MoonAnomalies.initialize();
+        com.protoano.granules.obsidian.ObsidianContent.initialize();
+        com.protoano.granules.nymph.EndernymphContent.initialize();
         com.protoano.granules.title.PlayerTitles.initialize();
         com.protoano.granules.golem.GolemCreeperFilter.initialize();
         com.protoano.granules.golem.CopperGolemUpgrades.initialize();
@@ -359,6 +366,16 @@ public class GranulesMod implements ModInitializer {
 		com.protoano.granules.crystal.CrystalDefense.initialize();
 		com.protoano.granules.world.ArchaeologyContent.initialize();
 		com.protoano.granules.block.DecorativeStoneContent.initialize();
+        com.protoano.granules.block.MasonryContent.initialize();
+        com.protoano.granules.block.StoneDoorContent.initialize();
+        com.protoano.granules.block.ExperienceBankContent.initialize();
+        com.protoano.granules.bronze.BronzeContent.initialize();
+        com.protoano.granules.minister.MinisterContent.initialize();
+        com.protoano.granules.stalker.StalkerContent.initialize();
+        com.protoano.granules.armor.WoodArmor.initialize();
+        com.protoano.granules.armor.DefaultArmorSetBonuses.initialize();
+        com.protoano.granules.armor.WoodenCrownPeace.initialize();
+        com.protoano.granules.world.CorrodedEndSpikeFeature.initialize();
 		com.protoano.granules.block.HybridSlabs.initialize();
 		com.protoano.granules.block.LitterClumpContent.initialize();
 		com.protoano.granules.world.LadderExtension.initialize();
@@ -627,6 +644,7 @@ public class GranulesMod implements ModInitializer {
 			PetBedService.recordDeath((ServerLevel) entity.level(), entity);
 			if (!ContentManifest.get().isBanned(ContentManifest.Category.LESSER_ITEMS)
 				&& entity instanceof EnderMan
+				&& !entity.isBaby()
 				&& droppedNoEnderPearl(entity)) {
 				entity.spawnAtLocation((ServerLevel) entity.level(), new ItemStack(ENDER_PEARLET));
 			}

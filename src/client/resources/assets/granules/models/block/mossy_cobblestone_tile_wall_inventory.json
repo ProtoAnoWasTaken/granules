@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "granules:block/mossy_cobblestone_tiles"
+  }
+}

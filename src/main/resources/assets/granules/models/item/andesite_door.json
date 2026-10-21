@@ -1,0 +1,7 @@
+{
+  "parent": "granules:item/door_3d",
+  "textures": {
+    "bottom": "granules:block/andesite_door_bottom",
+    "top": "granules:block/andesite_door_top"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "granules:netherrack_bricks",
+  "result": {
+    "id": "granules:netherrack_tile_wall",
+    "count": 1
+  }
+}

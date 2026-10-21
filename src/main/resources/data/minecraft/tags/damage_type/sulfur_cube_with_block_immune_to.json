@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "granules:obsidian_shards",
+    "granules:obsidian_glass",
+    "granules:moving_block"
+  ]
+}

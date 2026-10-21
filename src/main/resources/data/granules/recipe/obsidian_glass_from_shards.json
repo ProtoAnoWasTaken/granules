@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "granules:obsidian_shard"
+  },
+  "result": {
+    "id": "granules:obsidian_glass",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:nether_bricks",
+    "C": "minecraft:nether_bricks"
+  },
+  "result": {
+    "id": "granules:nether_brick_door",
+    "count": 3
+  }
+}

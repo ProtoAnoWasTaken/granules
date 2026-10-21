@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "granules:block/netherrack_tiles",
+    "side": "granules:block/netherrack_tiles",
+    "top": "granules:block/netherrack_tiles"
+  }
+}

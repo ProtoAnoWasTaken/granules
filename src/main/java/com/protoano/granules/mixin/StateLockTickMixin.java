@@ -23,7 +23,7 @@ public abstract class StateLockTickMixin {
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void granules$pauseScheduledGrowth(ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo callback) {
         BlockState state = (BlockState) (Object) this;
-        if (!StateLocks.locked(state)) {
+        if (!StateLocks.locked(state) || state.getBlock() instanceof com.protoano.granules.bronze.BronzeAirBlock) {
             return;
         }
         if ((state.getBlock() instanceof net.minecraft.world.level.block.CactusBlock

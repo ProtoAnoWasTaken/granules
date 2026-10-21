@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "granules:block/cobblestone_tiles",
+    "side": "granules:block/cobblestone_tiles",
+    "top": "granules:block/cobblestone_tiles"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "granules:throbbing_obsidian"
+    },
+    "title": {
+      "translate": "advancement.granules.crimson_stone_pulsing_stone.title"
+    },
+    "description": {
+      "translate": "advancement.granules.crimson_stone_pulsing_stone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "granules:caverns_of_respite",
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "granules:throbbing_obsidian"
+          }
+        ]
+      }
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "granules:content_enabled",
+      "category": "the_burrow"
+    }
+  ]
+}

@@ -28,7 +28,12 @@
   },
   "block.litter_clump.step": {
     "subtitle": "subtitles.granules.block.litter_clump.step",
-    "sounds": ["minecraft:dig/grass1", "minecraft:dig/grass2", "minecraft:dig/grass3", "minecraft:dig/grass4"]
+    "sounds": [
+      "minecraft:dig/grass1",
+      "minecraft:dig/grass2",
+      "minecraft:dig/grass3",
+      "minecraft:dig/grass4"
+    ]
   },
   "block.tea_shrub.harvest": {
     "subtitle": "subtitles.granules.tea_shrub.harvest",
@@ -721,24 +726,89 @@
   "music.the_burrow": {
     "sounds": [
       {
-        "name": "granules:music.eat_your_potatoes",
-        "type": "event"
+        "name": "granules:eatyourpotatoes",
+        "stream": true,
+        "weight": 27
       },
       {
-        "name": "granules:music.world_of_synthesis",
-        "type": "event"
+        "name": "granules:world_of_synthesis_promise_me",
+        "stream": true,
+        "weight": 27
       },
       {
-        "name": "granules:music.for_the_sake_of_making_games",
-        "type": "event"
+        "name": "granules:forthesakeofmakinggames",
+        "stream": true,
+        "weight": 27
       },
       {
-        "name": "granules:music.voyager",
-        "type": "event"
+        "name": "granules:voyager",
+        "stream": true,
+        "weight": 27
       },
       {
-        "name": "granules:music.lotus",
-        "type": "event"
+        "name": "granules:lotus",
+        "stream": true,
+        "weight": 27
+      },
+      {
+        "name": "granules:beginning",
+        "stream": true
+      },
+      {
+        "name": "granules:chris",
+        "stream": true
+      },
+      {
+        "name": "granules:death",
+        "stream": true
+      },
+      {
+        "name": "granules:dog",
+        "stream": true
+      },
+      {
+        "name": "granules:door",
+        "stream": true
+      },
+      {
+        "name": "granules:droopy_likes_ricochet",
+        "stream": true
+      },
+      {
+        "name": "granules:droopy_likes_your_face",
+        "stream": true
+      },
+      {
+        "name": "granules:eleven",
+        "stream": true
+      },
+      {
+        "name": "granules:equinoxe",
+        "stream": true
+      },
+      {
+        "name": "granules:excuse",
+        "stream": true
+      },
+      {
+        "name": "granules:flake",
+        "stream": true
+      },
+      {
+        "name": "granules:intro",
+        "stream": true
+      },
+      {
+        "name": "granules:ki",
+        "stream": true
+      },
+      {
+        "name": "granules:kyoto",
+        "stream": true
+      },
+      {
+        "name": "granules:moog_city",
+        "stream": true
       }
     ]
   },
@@ -1120,6 +1190,405 @@
     "subtitle": "subtitles.granules.block.crying_obsidian.drain",
     "sounds": [
       "minecraft:random/break"
+    ]
+  },
+  "entity.endernymph.ambient": {
+    "subtitle": "subtitles.granules.entity.endernymph.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.shulker.ambient",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.endernymph.eat": {
+    "subtitle": "subtitles.granules.entity.endernymph.eat",
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.break",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.endernymph.burp": {
+    "subtitle": "subtitles.granules.entity.endernymph.burp",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.burp",
+        "type": "event",
+        "pitch": 1
+      }
+    ]
+  },
+  "entity.endernymph.bite": {
+    "subtitle": "subtitles.granules.entity.endernymph.bite",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker_fangs.attack",
+        "type": "event",
+        "pitch": 1
+      }
+    ]
+  },
+  "entity.endernymph.step": {
+    "subtitle": "subtitles.granules.entity.endernymph.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.endermite.step",
+        "type": "event",
+        "pitch": 1
+      }
+    ]
+  },
+  "entity.endernymph.hurt": {
+    "subtitle": "subtitles.granules.entity.endernymph.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.endermite.hurt",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.endernymph.death": {
+    "subtitle": "subtitles.granules.entity.endernymph.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.endermite.death",
+        "type": "event",
+        "pitch": 0.25
+      }
+    ]
+  },
+  "entity.bronze.ambient": {
+    "subtitle": "subtitles.granules.entity.bronze.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.horse.saddle",
+        "type": "event",
+        "pitch": 0.65
+      }
+    ]
+  },
+  "entity.bronze.hurt": {
+    "subtitle": "subtitles.granules.entity.bronze.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.hurt",
+        "type": "event",
+        "pitch": 1
+      }
+    ]
+  },
+  "entity.bronze.death": {
+    "subtitle": "subtitles.granules.entity.bronze.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.death",
+        "type": "event",
+        "pitch": 1.15
+      }
+    ]
+  },
+  "entity.bronze.charge": {
+    "subtitle": "subtitles.granules.entity.bronze.charge",
+    "sounds": [
+      {
+        "name": "minecraft:block.trial_spawner.spawn_mob",
+        "type": "event",
+        "pitch": 1
+      }
+    ]
+  },
+  "entity.bronze.spawn": {
+    "subtitle": "subtitles.granules.entity.bronze.spawn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.cast_spell",
+        "type": "event",
+        "pitch": 1
+      }
+    ]
+  },
+  "block.experience_bank.charge": {
+    "subtitle": "subtitles.granules.block.experience_bank.charge",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event"
+      }
+    ]
+  },
+  "block.bronze_spewer.activate": {
+    "subtitle": "subtitles.granules.block.bronze_spewer.activate",
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event"
+      }
+    ]
+  },
+  "block.bronze_billow.activate": {
+    "subtitle": "subtitles.granules.block.bronze_billow.activate",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "block.bronze_coffer.open": {
+    "subtitle": "subtitles.granules.block.bronze_coffer.open",
+    "sounds": [
+      {
+        "name": "minecraft:block.barrel.open",
+        "type": "event"
+      }
+    ]
+  },
+  "block.bronze_coffer.close": {
+    "subtitle": "subtitles.granules.block.bronze_coffer.close",
+    "sounds": [
+      {
+        "name": "minecraft:block.barrel.close",
+        "type": "event"
+      }
+    ]
+  },
+  "wooden_armor.equip": {
+    "subtitle": "subtitles.item.granules.wooden_armor.equip",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_leather",
+        "type": "event"
+      }
+    ]
+  },
+  "unmarked_disc.c418_beginning": {
+    "subtitle": "music.granules.beginning",
+    "sounds": [
+      {
+        "name": "granules:beginning",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_chris": {
+    "subtitle": "music.granules.chris",
+    "sounds": [
+      {
+        "name": "granules:chris",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_death": {
+    "subtitle": "music.granules.death",
+    "sounds": [
+      {
+        "name": "granules:death",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_dog": {
+    "subtitle": "music.granules.dog",
+    "sounds": [
+      {
+        "name": "granules:dog",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_door": {
+    "subtitle": "music.granules.door",
+    "sounds": [
+      {
+        "name": "granules:door",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_droopy_likes_ricochet": {
+    "subtitle": "music.granules.droopy_likes_ricochet",
+    "sounds": [
+      {
+        "name": "granules:droopy_likes_ricochet",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_droopy_likes_your_face": {
+    "subtitle": "music.granules.droopy_likes_your_face",
+    "sounds": [
+      {
+        "name": "granules:droopy_likes_your_face",
+        "stream": true
+      }
+    ]
+  },
+  "music.eleven": {
+    "subtitle": "music.granules.eleven",
+    "sounds": [
+      {
+        "name": "granules:eleven",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_equinoxe": {
+    "subtitle": "music.granules.equinoxe",
+    "sounds": [
+      {
+        "name": "granules:equinoxe",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_excuse": {
+    "subtitle": "music.granules.excuse",
+    "sounds": [
+      {
+        "name": "granules:excuse",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_flake": {
+    "subtitle": "music.granules.flake",
+    "sounds": [
+      {
+        "name": "granules:flake",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_intro": {
+    "subtitle": "music.granules.intro",
+    "sounds": [
+      {
+        "name": "granules:intro",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_ki": {
+    "subtitle": "music.granules.ki",
+    "sounds": [
+      {
+        "name": "granules:ki",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_kyoto": {
+    "subtitle": "music.granules.kyoto",
+    "sounds": [
+      {
+        "name": "granules:kyoto",
+        "stream": true
+      }
+    ]
+  },
+  "unmarked_disc.c418_moog_city": {
+    "subtitle": "music.granules.moog_city",
+    "sounds": [
+      {
+        "name": "granules:moog_city",
+        "stream": true
+      }
+    ]
+  },
+  "music.outer_end": {
+    "sounds": [
+      {
+        "name": "minecraft:music/game/end/the_end",
+        "stream": true,
+        "weight": 135
+      },
+      {
+        "name": "granules:beginning",
+        "stream": true
+      },
+      {
+        "name": "granules:chris",
+        "stream": true
+      },
+      {
+        "name": "granules:death",
+        "stream": true
+      },
+      {
+        "name": "granules:dog",
+        "stream": true
+      },
+      {
+        "name": "granules:door",
+        "stream": true
+      },
+      {
+        "name": "granules:droopy_likes_ricochet",
+        "stream": true
+      },
+      {
+        "name": "granules:droopy_likes_your_face",
+        "stream": true
+      },
+      {
+        "name": "granules:eleven",
+        "stream": true
+      },
+      {
+        "name": "granules:equinoxe",
+        "stream": true
+      },
+      {
+        "name": "granules:excuse",
+        "stream": true
+      },
+      {
+        "name": "granules:flake",
+        "stream": true
+      },
+      {
+        "name": "granules:intro",
+        "stream": true
+      },
+      {
+        "name": "granules:ki",
+        "stream": true
+      },
+      {
+        "name": "granules:kyoto",
+        "stream": true
+      },
+      {
+        "name": "granules:moog_city",
+        "stream": true
+      }
+    ]
+  },
+  "item.wrench_rotates": {
+    "subtitle": "subtitles.granules.item.wrench_rotates",
+    "sounds": [
+      {
+        "name": "minecraft:entity/itemframe/rotate_item1",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:entity/itemframe/rotate_item2",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:entity/itemframe/rotate_item3",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:entity/itemframe/rotate_item4",
+        "pitch": 0.6
+      }
     ]
   }
 }

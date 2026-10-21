@@ -1,0 +1,7 @@
+{
+  "parent": "granules:item/door_3d",
+  "textures": {
+    "bottom": "minecraft:block/mangrove_door_bottom",
+    "top": "minecraft:block/mangrove_door_top"
+  }
+}

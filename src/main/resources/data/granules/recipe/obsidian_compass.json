@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " # ",
+    "#R#",
+    " # "
+  ],
+  "key": {
+    "#": "granules:obsidian_shard",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "granules:obsidian_compass",
+    "count": 1
+  }
+}

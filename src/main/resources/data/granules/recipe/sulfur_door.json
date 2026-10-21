@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:sulfur_bricks",
+    "C": "minecraft:polished_sulfur"
+  },
+  "result": {
+    "id": "granules:sulfur_door",
+    "count": 3
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sound_event": "granules:unmarked_disc.c418_intro",
+  "description": {
+    "translate": "music.granules.intro"
+  },
+  "length_in_seconds": 275.384626,
+  "comparator_output": 1
+}

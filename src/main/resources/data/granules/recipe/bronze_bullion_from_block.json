@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "granules:bronze_block"
+  ],
+  "result": {
+    "id": "granules:bronze_bullion",
+    "count": 9
+  }
+}

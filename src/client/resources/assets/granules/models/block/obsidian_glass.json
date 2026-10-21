@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": {
+      "sprite": "granules:block/obsidian_glass",
+      "force_translucent": true
+    }
+  }
+}

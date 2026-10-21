@@ -1,0 +1,6 @@
+{
+  "type": "granules:minister_hut",
+  "biomes": "#granules:has_minister_hut",
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

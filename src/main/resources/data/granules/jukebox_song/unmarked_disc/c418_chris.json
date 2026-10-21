@@ -1,0 +1,8 @@
+{
+  "sound_event": "granules:unmarked_disc.c418_chris",
+  "description": {
+    "translate": "music.granules.chris"
+  },
+  "length_in_seconds": 87.75,
+  "comparator_output": 1
+}

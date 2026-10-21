@@ -4,6 +4,8 @@
     "minecraft:phantom",
     "minecraft:blaze",
     "minecraft:vex",
-    "minecraft:wither"
+    "minecraft:wither",
+    "minecraft:endermite",
+    "granules:endernymph"
   ]
 }

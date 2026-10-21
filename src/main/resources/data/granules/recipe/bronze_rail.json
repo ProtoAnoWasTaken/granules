@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    "RSR",
+    "R R"
+  ],
+  "key": {
+    "R": "granules:bronze_rod",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "granules:bronze_rail",
+    "count": 6
+  }
+}

@@ -1,5 +1,6 @@
 package com.protoano.granules.crystal;
 
+import com.protoano.granules.damage.GranulesDamage;
 import com.protoano.granules.sound.GranulesSounds;
 import java.util.Comparator;
 import java.util.UUID;
@@ -231,7 +232,7 @@ public final class CrystalDefense {
         }
         crystal.setBeamTarget(target == null ? null : BlockPos.containing(target.getBoundingBox().getCenter()));
         if (target != null && ++attackTicks >= com.protoano.granules.config.BalanceConfig.Setting.CRYSTAL_ATTACK_TICKS.intValue()) {
-            target.hurtServer(level, level.damageSources().indirectMagic(crystal, crystal), com.protoano.granules.config.BalanceConfig.Setting.CRYSTAL_DAMAGE.floatValue());
+            target.hurtServer(level, GranulesDamage.CRYSTAL_BEAM.source(level, level.damageSources().indirectMagic(crystal, crystal)), com.protoano.granules.config.BalanceConfig.Setting.CRYSTAL_DAMAGE.floatValue());
             attackTicks = 0;
         }
     }

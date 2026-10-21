@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "granules_glass_panels",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "granules:glass_panel",
+    "count": 2
+  }
+}

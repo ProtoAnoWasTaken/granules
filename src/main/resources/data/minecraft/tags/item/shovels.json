@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "granules:grave_shovel"
+    "granules:grave_shovel",
+    "granules:bronze_shovel"
   ]
 }

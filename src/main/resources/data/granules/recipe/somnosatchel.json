@@ -3,7 +3,13 @@
   "key": {
     "M": "minecraft:phantom_membrane",
     "E": "minecraft:ender_eye",
-    "B": "minecraft:bundle"
+    "B": {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:bundle",
+      "components": {
+        "minecraft:bundle_contents": []
+      }
+    }
   },
   "pattern": [
     "MEM",

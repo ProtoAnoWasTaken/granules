@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 400,
+  "experience": 0.1,
+  "ingredient": "minecraft:obsidian",
+  "result": {
+    "id": "granules:obsidian_glass"
+  }
+}

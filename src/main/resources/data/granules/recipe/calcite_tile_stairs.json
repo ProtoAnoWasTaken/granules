@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "granules:calcite_tiles"
+  },
+  "result": {
+    "id": "granules:calcite_tile_stairs",
+    "count": 4
+  }
+}

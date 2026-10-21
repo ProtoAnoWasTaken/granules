@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:blaze_rod",
+    "minecraft:ghast_tear",
+    "minecraft:slime_ball",
+    "minecraft:amethyst_shard",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "granules:obsidian_shard"
+  ]
+}

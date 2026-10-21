@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "granules:block/obsidian_shard"
+    },
+    "facing=down": {
+      "model": "granules:block/obsidian_shard",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "granules:block/obsidian_shard",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "granules:block/obsidian_shard",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "granules:block/obsidian_shard",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "granules:block/obsidian_shard",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

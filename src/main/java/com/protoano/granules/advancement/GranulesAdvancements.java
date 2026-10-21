@@ -71,6 +71,9 @@ public final class GranulesAdvancements {
 				return;
 			}
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                if (player.level().getBiome(player.blockPosition()).is(com.protoano.granules.obsidian.ObsidianContent.STRATUM)) {
+                    award(player, "caverns_of_respite");
+                }
 				var monument = player.level().structureManager().getStructureWithPieceAt(
 					player.blockPosition(),
 					holder -> holder.is(BuiltinStructures.OCEAN_MONUMENT)

@@ -1,4 +1,5 @@
 {
+  "replace": false,
   "values": [
     "#minecraft:pickaxes",
     "#minecraft:shovels",
@@ -7,7 +8,7 @@
     "minecraft:flint_and_steel",
     "granules:iron_lock",
     "granules:gilded_tongs",
-    "granules:opera_glove"
-  ],
-  "replace": false
+    "granules:opera_glove",
+    "granules:wrench"
+  ]
 }

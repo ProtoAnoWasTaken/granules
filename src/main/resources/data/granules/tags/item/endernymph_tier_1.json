@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:coal",
+    "minecraft:charcoal",
+    "minecraft:raw_iron",
+    "minecraft:raw_copper",
+    "minecraft:raw_gold",
+    "minecraft:quartz",
+    "minecraft:redstone",
+    "minecraft:lapis_lazuli",
+    "minecraft:ender_pearl",
+    "minecraft:chorus_fruit",
+    "minecraft:honeycomb"
+  ]
+}

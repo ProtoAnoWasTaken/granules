@@ -24,6 +24,49 @@ public final class FenceWallOrientation {
     private FenceWallOrientation() {
     }
 
+    public static BlockState upright(BlockState state) {
+        if (!state.hasProperty(AXIS)) {
+            return state;
+        }
+        return state.setValue(AXIS, Direction.Axis.Y);
+    }
+
+    public static VoxelShape rotateShape(VoxelShape shape, BlockState state) {
+        if (!state.hasProperty(AXIS)) {
+            return shape;
+        }
+        return rotateShape(shape, state.getValue(AXIS));
+    }
+
+    public static BlockState updateConnections(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos position) {
+        if (!state.hasProperty(AXIS)) {
+            return state;
+        }
+        if (state.getBlock() instanceof WallBlock wall) {
+            Direction.Axis axis = state.getValue(AXIS);
+            BlockPos abovePosition = position.relative(toWorld(Direction.UP, axis));
+            BlockState aboveState = level.getBlockState(abovePosition);
+            if (aboveState.hasProperty(AXIS) && !matches(aboveState, axis)) {
+                aboveState = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+            }
+            VoxelShape aboveShape = unrotateShape(aboveState.getCollisionShape(level, abovePosition), axis).getFaceShape(Direction.DOWN);
+            var accessor = (com.protoano.granules.mixin.WallConnectionsAccessor) wall;
+            state = accessor.granules$updateSides(state,
+                connects(state, level, position, Direction.NORTH),
+                connects(state, level, position, Direction.EAST),
+                connects(state, level, position, Direction.SOUTH),
+                connects(state, level, position, Direction.WEST), aboveShape);
+            return state.setValue(WallBlock.UP, accessor.granules$shouldRaisePost(state, aboveState, aboveShape));
+        }
+        if (state.getBlock() instanceof FenceBlock) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                state = state.setValue(net.minecraft.world.level.block.CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(direction),
+                    connects(state, level, position, direction));
+            }
+        }
+        return state;
+    }
+
     public static boolean matches(BlockState state, Direction.Axis axis) {
         return (state.getBlock() instanceof FenceBlock || state.getBlock() instanceof WallBlock)
             && state.hasProperty(AXIS)

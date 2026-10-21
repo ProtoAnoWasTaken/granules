@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CIC",
+    "LSL",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:cobblestone",
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lapis_lazuli",
+    "S": "minecraft:sculk_catalyst"
+  },
+  "result": {
+    "id": "granules:experience_bank"
+  }
+}

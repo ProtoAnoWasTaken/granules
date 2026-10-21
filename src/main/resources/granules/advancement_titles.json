@@ -156,5 +156,11 @@
   "minecraft:story/root": "of the Ether",
   "minecraft:story/shiny_gear": "the Brilliant",
   "minecraft:story/smelt_iron": "the Apprentice",
-  "minecraft:story/upgrade_tools": "the Excavator"
+  "minecraft:story/upgrade_tools": "the Excavator",
+  "granules:caverns_of_respite": "the Distant",
+  "granules:crimson_stone_pulsing_stone": "the Broken-Hearted",
+  "granules:the_great_hunger": "the Evolutionary",
+  "granules:one_mans_trash": "the Other",
+  "granules:it_spreads": "the Invader",
+  "granules:im_melting": "the Wicked"
 }

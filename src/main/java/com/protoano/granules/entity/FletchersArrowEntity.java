@@ -34,6 +34,7 @@ public class FletchersArrowEntity extends AbstractArrow {
 	private static final EntityDataAccessor<Integer> FLETCH = SynchedEntityData.defineId(FletchersArrowEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> HEAD = SynchedEntityData.defineId(FletchersArrowEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> ECHO_PHANTOM = SynchedEntityData.defineId(FletchersArrowEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> FIRED_FROM_CROSSBOW = SynchedEntityData.defineId(FletchersArrowEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> FIREWORK_FLIGHT_TICKS = SynchedEntityData.defineId(FletchersArrowEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> FIREWORK_FLIGHT_AGE = SynchedEntityData.defineId(FletchersArrowEntity.class, EntityDataSerializers.INT);
 	private ArrowParts parts = new ArrowParts(ArrowParts.Shaft.STICK, ArrowParts.Fletch.FEATHER, ArrowParts.Head.FLINT);
@@ -58,6 +59,7 @@ public class FletchersArrowEntity extends AbstractArrow {
 		ArrowParts parts
 	) {
 		super(GranulesMod.FLETCHERS_ARROW_ENTITY, owner, level, pickupItem, firedFromWeapon);
+		this.synchronizeFiringWeapon();
 		this.setParts(parts);
 		this.applyParts();
 	}
@@ -72,6 +74,7 @@ public class FletchersArrowEntity extends AbstractArrow {
 		ArrowParts parts
 	) {
 		super(GranulesMod.FLETCHERS_ARROW_ENTITY, x, y, z, level, pickupItem, firedFromWeapon);
+		this.synchronizeFiringWeapon();
 		this.setParts(parts);
 		this.applyParts();
 	}
@@ -83,6 +86,7 @@ public class FletchersArrowEntity extends AbstractArrow {
 		builder.define(FLETCH, ArrowParts.Fletch.FEATHER.ordinal());
 		builder.define(HEAD, ArrowParts.Head.FLINT.ordinal());
 		builder.define(ECHO_PHANTOM, false);
+		builder.define(FIRED_FROM_CROSSBOW, false);
 		builder.define(FIREWORK_FLIGHT_TICKS, 0);
 		builder.define(FIREWORK_FLIGHT_AGE, 0);
 	}
@@ -217,8 +221,18 @@ public class FletchersArrowEntity extends AbstractArrow {
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
+		this.synchronizeFiringWeapon();
 		this.setParts(FletchersArrowItem.partsOf(this.getPickupItemStackOrigin()));
 		this.applyParts();
+	}
+
+	private void synchronizeFiringWeapon() {
+		ItemStack weapon = this.getWeaponItem();
+		this.entityData.set(FIRED_FROM_CROSSBOW, weapon != null && weapon.is(net.minecraft.world.item.Items.CROSSBOW));
+	}
+
+	public boolean isFiredFromCrossbow() {
+		return this.entityData.get(FIRED_FROM_CROSSBOW);
 	}
 
 	public ArrowParts parts() {

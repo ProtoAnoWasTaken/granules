@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BB",
+    "CC",
+    "BB"
+  ],
+  "key": {
+    "B": "granules:cobblestone_bricks",
+    "C": "minecraft:cobblestone"
+  },
+  "result": {
+    "id": "granules:cobblestone_door",
+    "count": 3
+  }
+}

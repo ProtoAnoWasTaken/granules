@@ -1,0 +1,8 @@
+{
+  "sound_event": "granules:unmarked_disc.c418_door",
+  "description": {
+    "translate": "music.granules.door"
+  },
+  "length_in_seconds": 111.437506,
+  "comparator_output": 1
+}

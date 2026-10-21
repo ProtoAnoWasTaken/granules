@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "granules:endernymph_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.granules.one_mans_trash.title"
+    },
+    "description": {
+      "translate": "advancement.granules.one_mans_trash.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "granules:the_great_hunger",
+  "criteria": {
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "granules:content_enabled",
+      "category": "the_burrow"
+    }
+  ]
+}

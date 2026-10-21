@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": "#minecraft:acacia_logs"
+  },
+  "result": {
+    "id": "granules:acacia_crown",
+    "count": 1
+  }
+}

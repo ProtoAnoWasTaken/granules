@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "granules:mossy_cobblestone_tiles",
+  "result": {
+    "id": "granules:mossy_cobblestone_tile_wall",
+    "count": 1
+  }
+}

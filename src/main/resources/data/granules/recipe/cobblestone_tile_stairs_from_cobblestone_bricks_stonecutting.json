@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "granules:cobblestone_bricks",
+  "result": {
+    "id": "granules:cobblestone_tile_stairs",
+    "count": 1
+  }
+}

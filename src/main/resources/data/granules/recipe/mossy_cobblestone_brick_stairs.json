@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "granules:mossy_cobblestone_bricks"
+  },
+  "result": {
+    "id": "granules:mossy_cobblestone_brick_stairs",
+    "count": 4
+  }
+}

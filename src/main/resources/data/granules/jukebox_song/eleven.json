@@ -1,0 +1,8 @@
+{
+  "sound_event": "granules:music.eleven",
+  "description": {
+    "translate": "music.granules.eleven"
+  },
+  "length_in_seconds": 70.427891,
+  "comparator_output": 11
+}

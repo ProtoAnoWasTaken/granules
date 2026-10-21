@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "granules:bronze_helmet",
+    "granules:bronze_chestplate",
+    "granules:bronze_leggings",
+    "granules:bronze_boots",
+    "granules:wooden_chestplate",
+    "granules:wooden_guards",
+    "granules:wooden_clogs",
+    "granules:oak_crown",
+    "granules:spruce_crown",
+    "granules:birch_crown",
+    "granules:jungle_crown",
+    "granules:acacia_crown",
+    "granules:dark_oak_crown",
+    "granules:mangrove_crown",
+    "granules:cherry_crown",
+    "granules:pale_oak_crown"
+  ]
+}

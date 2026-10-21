@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "granules:netherrack_bricks"
+  },
+  "result": {
+    "id": "granules:netherrack_brick_stairs",
+    "count": 4
+  }
+}

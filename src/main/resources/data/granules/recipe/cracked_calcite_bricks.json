@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": "granules:calcite_bricks",
+  "result": {
+    "id": "granules:cracked_calcite_bricks"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

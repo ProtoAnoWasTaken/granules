@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "granules:bronze_helmet",
+    "granules:bronze_chestplate",
+    "granules:bronze_leggings",
+    "granules:bronze_boots"
+  ]
+}

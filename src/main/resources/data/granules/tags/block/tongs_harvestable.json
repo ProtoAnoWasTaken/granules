@@ -39,6 +39,9 @@
     "minecraft:ice",
     "minecraft:packed_ice",
     "minecraft:blue_ice",
-    "minecraft:creaking_heart"
+    "minecraft:creaking_heart",
+    "granules:obsidian_glass",
+    "granules:crying_obsidian_glass",
+    "granules:throbbing_obsidian_glass"
   ]
 }

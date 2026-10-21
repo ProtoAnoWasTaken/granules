@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:nether_bricks"
+  },
+  "result": {
+    "id": "granules:nether_brick_trapdoor",
+    "count": 2
+  }
+}

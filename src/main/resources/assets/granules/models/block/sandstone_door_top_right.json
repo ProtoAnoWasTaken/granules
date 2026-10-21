@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "granules:block/sandstone_door_bottom",
+    "top": "granules:block/sandstone_door_top"
+  }
+}

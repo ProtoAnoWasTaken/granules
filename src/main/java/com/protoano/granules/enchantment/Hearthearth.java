@@ -98,22 +98,30 @@ public final class Hearthearth {
                 || !HearthearthCampfire.get(campfire).ownsSword(owner)) {
             return Optional.empty();
         }
-        for (int height : new int[] {0, 1, -1}) {
-            for (int[] offset : new int[][] {{0, 2}, {2, 0}, {0, -2}, {-2, 0}, {1, 2}, {2, 1},
-                    {-1, 2}, {-2, 1}, {1, -2}, {2, -1}, {-1, -2}, {-2, -1}, {2, 2}, {-2, 2}, {2, -2}, {-2, -2}}) {
-                BlockPos candidate = pos.offset(offset[0], height, offset[1]);
-                if (!level.getWorldBorder().isWithinBounds(candidate)
-                        || !level.getFluidState(candidate).isEmpty()
-                        || !level.getFluidState(candidate.above()).isEmpty()
-                        || !level.getFluidState(candidate.below()).isEmpty()) {
-                    continue;
-                }
-                Vec3 location = DismountHelper.findSafeDismountLocation(EntityTypes.PLAYER, level, candidate, true);
-                if (location != null) {
-                    return Optional.of(location);
-                }
+        Vec3 nearest = null;
+        double nearestDistance = Double.MAX_VALUE;
+        Vec3 origin = Vec3.atBottomCenterOf(pos);
+        for (int x = -16; x <= 16; x += 16) {
+            for (int z = -16; z <= 16; z += 16) {
+                level.getChunkAt(pos.offset(x, 0, z));
             }
         }
-        return Optional.empty();
+        for (BlockPos candidate : BlockPos.betweenClosed(pos.offset(-16, -8, -16), pos.offset(16, 8, 16))) {
+            if (candidate.getX() == pos.getX() && candidate.getZ() == pos.getZ()
+                    || !level.hasChunkAt(candidate)
+                    || !level.isInWorldBounds(candidate)
+                    || !level.getWorldBorder().isWithinBounds(candidate)
+                    || !level.getFluidState(candidate).isEmpty()
+                    || !level.getFluidState(candidate.above()).isEmpty()
+                    || !level.getFluidState(candidate.below()).isEmpty()) {
+                continue;
+            }
+            Vec3 location = DismountHelper.findSafeDismountLocation(EntityTypes.PLAYER, level, candidate, true);
+            if (location != null && location.distanceToSqr(origin) < nearestDistance) {
+                nearest = location;
+                nearestDistance = location.distanceToSqr(origin);
+            }
+        }
+        return Optional.ofNullable(nearest);
     }
 }

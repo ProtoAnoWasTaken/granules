@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.JukeboxSongPlayer;
 import net.minecraft.world.item.Rarity;
@@ -113,9 +114,13 @@ public class DiscBurnerBlockEntity extends BlockEntity {
             return;
         }
         if (burner.playback.getTicksSinceSongStarted() >= song.lengthInTicks()) {
-            burner.target.set(DataComponents.JUKEBOX_PLAYABLE, burner.source.get(DataComponents.JUKEBOX_PLAYABLE));
-            burner.target.set(DataComponents.RARITY, Rarity.EPIC);
-            DiscContent.colorRecorded(burner.target, serverLevel.getRandom());
+            if (burner.source.is(Items.MUSIC_DISC_11) && serverLevel.getRandom().nextBoolean()) {
+                burner.target = new ItemStack(DiscContent.ELEVEN);
+            } else {
+                burner.target.set(DataComponents.JUKEBOX_PLAYABLE, burner.source.get(DataComponents.JUKEBOX_PLAYABLE));
+                burner.target.set(DataComponents.RARITY, Rarity.EPIC);
+                DiscContent.colorRecorded(burner.target, serverLevel.getRandom());
+            }
             burner.burning = false;
             burner.playback.stop(level, state);
             burner.changed();

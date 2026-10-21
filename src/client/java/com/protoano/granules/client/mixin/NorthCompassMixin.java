@@ -21,7 +21,8 @@ public abstract class NorthCompassMixin {
     @Inject(method = "calculate", at = @At("HEAD"), cancellable = true)
     private void granules$pointNorth(ItemStack stack, ClientLevel level, int seed, ItemOwner owner,
                                      CallbackInfoReturnable<Float> callback) {
-        if (compassTarget == CompassAngleState.CompassTarget.SPAWN) {
+        if (compassTarget == CompassAngleState.CompassTarget.SPAWN
+            && !stack.is(com.protoano.granules.item.UtilityItems.OBSIDIAN_COMPASS)) {
             float rotation = owner.getVisualRotationYInDegrees() / 360.0F;
             callback.setReturnValue(Mth.positiveModulo(0.5F - rotation, 1.0F));
         }

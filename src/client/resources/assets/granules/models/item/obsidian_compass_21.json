@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "granules:item/obsidian_compass_base",
+    "layer1": "granules:item/obsidian_compass_head_21"
+  }
+}

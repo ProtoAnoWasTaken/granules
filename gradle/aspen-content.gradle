@@ -2,8 +2,8 @@ import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 def aspenResources = layout.buildDirectory.dir("generated/aspen-resources")
-def vanillaAssets = file("../26.2_assets")
-def vanillaData = file("../26.2_minecraft")
+def vanillaAssets = file("../../26.2_assets")
+def vanillaData = file("../../26.2_minecraft")
 def aspenTextures = file("../granules-fabric-26.2-unbuilt/assets/textures")
 def aspenBlocks = [
     "birch_log", "birch_wood", "stripped_birch_log", "stripped_birch_wood",
@@ -66,6 +66,10 @@ tasks.register("generateAspenResources") {
                 cloneJson(model, "assets/granules/models/${kind}/${model.name.replace('birch', 'aspen')}")
             }
         }
+        writeJson("assets/granules/models/item/aspen_door.json", [
+            parent: "granules:item/door_3d",
+            textures: [bottom: "granules:block/aspen_door_bottom", top: "granules:block/aspen_door_top"]
+        ])
         ["block", "item"].each { kind ->
             copy {
                 from(new File(aspenTextures, kind))

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": "#minecraft:pale_oak_logs"
+  },
+  "result": {
+    "id": "granules:pale_oak_crown",
+    "count": 1
+  }
+}

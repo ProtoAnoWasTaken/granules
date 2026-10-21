@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": "granules:bronze_bullion"
+  },
+  "result": {
+    "id": "granules:bronze_block",
+    "count": 1
+  }
+}

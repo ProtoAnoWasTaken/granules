@@ -1,0 +1,8 @@
+{
+  "sound_event": "granules:unmarked_disc.c418_excuse",
+  "description": {
+    "translate": "music.granules.excuse"
+  },
+  "length_in_seconds": 124.0,
+  "comparator_output": 1
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "granules:obsidian_shard",
+    "granules:bronze_block",
+    "granules:bronze_spewer",
+    "granules:bronze_billow",
+    "granules:bronze_coffer"
+  ]
+}
