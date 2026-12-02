@@ -1,11 +1,14 @@
 package com.protoano.granules.mixin;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodInsnNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+import org.spongepowered.asm.service.MixinService;
 
 public class GranulesMixinPlugin implements IMixinConfigPlugin {
     @Override
@@ -19,6 +22,15 @@ public class GranulesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith(".LivingEntityHoneyDrowningMixin")) {
+            return !hasNeoForgeBreathingHook(targetClassName);
+        }
+        if (mixinClassName.endsWith(".PotionStackSizeMixin")) {
+            return !hasStackSizeMethod(targetClassName);
+        }
+        if (mixinClassName.endsWith(".compat.ConnectorPotionStackSizeMixin")) {
+            return hasStackSizeMethod(targetClassName);
+        }
         if (mixinClassName.contains(".compat.BetterAdvancement")) {
             return FabricLoader.getInstance().isModLoaded("betteradvancements");
         }
@@ -29,6 +41,37 @@ public class GranulesMixinPlugin implements IMixinConfigPlugin {
             return FabricLoader.getInstance().isModLoaded("sophisticatedcore");
         }
         return true;
+    }
+
+    private static boolean hasNeoForgeBreathingHook(String targetClassName) {
+        try {
+            ClassNode targetClass = MixinService.getService().getBytecodeProvider().getClassNode(targetClassName);
+            for (var method : targetClass.methods) {
+                if (!method.name.equals("baseTick") || !method.desc.equals("()V")) {
+                    continue;
+                }
+                for (var instruction : method.instructions) {
+                    if (instruction instanceof MethodInsnNode invocation
+                        && invocation.owner.equals("net/neoforged/neoforge/common/CommonHooks")
+                        && invocation.name.equals("onLivingBreathe")) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } catch (ClassNotFoundException | IOException exception) {
+            throw new IllegalStateException("Unable to inspect honey breathing target " + targetClassName, exception);
+        }
+    }
+
+    private static boolean hasStackSizeMethod(String targetClassName) {
+        try {
+            ClassNode targetClass = MixinService.getService().getBytecodeProvider().getClassNode(targetClassName);
+            return targetClass.methods.stream().anyMatch(method ->
+                method.name.equals("getMaxStackSize") && method.desc.equals("()I"));
+        } catch (ClassNotFoundException | IOException exception) {
+            throw new IllegalStateException("Unable to inspect potion stack size target " + targetClassName, exception);
+        }
     }
 
     @Override

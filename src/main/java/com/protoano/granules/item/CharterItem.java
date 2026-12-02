@@ -71,7 +71,7 @@ public final class CharterItem extends Item {
             message = Component.translatable("granules.charter.safe");
         }
         player.sendOverlayMessage(message);
-        PREVIEWS.add(new Preview(level, report.minimum(), report.maximum(), level.getGameTime() + 60, color));
+        PREVIEWS.add(new Preview(level, report.minimum(), report.maximum(), report.openings(), level.getGameTime() + 60, color));
         return InteractionResult.SUCCESS;
     }
 
@@ -83,7 +83,7 @@ public final class CharterItem extends Item {
         return message;
     }
 
-    private record Preview(ServerLevel level, BlockPos low, BlockPos high, long expiry, int color) {
+    private record Preview(ServerLevel level, BlockPos low, BlockPos high, List<BlockPos> openings, long expiry, int color) {
         private void draw() {
             DustParticleOptions dust = new DustParticleOptions(color, 0.65F);
             int x0 = low.getX();
@@ -104,6 +104,20 @@ public final class CharterItem extends Item {
             edge(dust, x1, y0, z0, x1, y0, z1);
             edge(dust, x0, y1, z0, x0, y1, z1);
             edge(dust, x1, y1, z0, x1, y1, z1);
+            DustParticleOptions openingDust = new DustParticleOptions(0xEF3030, 1.0F);
+            for (BlockPos opening : openings) {
+                int openingX = opening.getX();
+                int openingY = opening.getY();
+                int openingZ = opening.getZ();
+                edge(openingDust, openingX, openingY, openingZ, openingX + 1, openingY, openingZ);
+                edge(openingDust, openingX, openingY, openingZ + 1, openingX + 1, openingY, openingZ + 1);
+                edge(openingDust, openingX, openingY + 1, openingZ, openingX + 1, openingY + 1, openingZ);
+                edge(openingDust, openingX, openingY + 1, openingZ + 1, openingX + 1, openingY + 1, openingZ + 1);
+                edge(openingDust, openingX, openingY, openingZ, openingX, openingY + 1, openingZ);
+                edge(openingDust, openingX + 1, openingY, openingZ, openingX + 1, openingY + 1, openingZ);
+                edge(openingDust, openingX, openingY, openingZ + 1, openingX, openingY + 1, openingZ + 1);
+                edge(openingDust, openingX + 1, openingY, openingZ + 1, openingX + 1, openingY + 1, openingZ + 1);
+            }
         }
 
         private void edge(DustParticleOptions dust, int x0, int y0, int z0, int x1, int y1, int z1) {

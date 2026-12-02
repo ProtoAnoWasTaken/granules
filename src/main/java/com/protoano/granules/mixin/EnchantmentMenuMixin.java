@@ -104,26 +104,14 @@ public abstract class EnchantmentMenuMixin {
 				}
 			}
 			if (valid) {
-				compatible.add(candidate);
+				int combinedLevel = Math.min(
+					candidate.enchantment().value().getMaxLevel(),
+					existing.getLevel(candidate.enchantment()) + candidate.level()
+				);
+				compatible.add(new EnchantmentInstance(candidate.enchantment(), combinedLevel));
 			}
 		}
 		return compatible;
-	}
-
-	@Redirect(
-		method = "lambda$clickMenuButton$0",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;enchant(Lnet/minecraft/core/Holder;I)V")
-	)
-	private void addEnchantmentLevels(ItemStack stack, Holder<Enchantment> enchantment, int level) {
-		if (!isEnchantedTable()) {
-			stack.enchant(enchantment, level);
-			return;
-		}
-		EnchantmentHelper.updateEnchantments(stack, mutable -> {
-			int currentLevel = mutable.getLevel(enchantment);
-			int newLevel = Math.min(enchantment.value().getMaxLevel(), currentLevel + level);
-			mutable.set(enchantment, newLevel);
-		});
 	}
 
 	@Unique

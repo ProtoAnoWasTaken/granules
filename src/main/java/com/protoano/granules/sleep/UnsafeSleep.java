@@ -1,7 +1,9 @@
 package com.protoano.granules.sleep;
 
+import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,7 +24,13 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.InfestedBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -127,12 +135,16 @@ public final class UnsafeSleep {
 
     private static boolean wall(ServerLevel level, BlockPos pos, Direction entering) {
         BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof DoorBlock) {
-            return !state.getValue(DoorBlock.OPEN);
+        if (state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock) {
+            return true;
         }
-        if (entering.getAxis() == Direction.Axis.Y
-            && (state.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
-                || state.getBlock() instanceof net.minecraft.world.level.block.StairBlock)) {
+        String blockName = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+        if (blockName.contains("glass") && blockName.endsWith("_pane")) {
+            return true;
+        }
+        if (state.getBlock() instanceof FenceBlock || state.getBlock() instanceof FenceGateBlock
+            || state.getBlock() instanceof WallBlock || state.getBlock() instanceof StairBlock
+            || state.getBlock() instanceof SlabBlock) {
             return true;
         }
         return state.isCollisionShapeFullBlock(level, pos) || state.isFaceSturdy(level, pos, entering.getOpposite());
@@ -152,6 +164,7 @@ public final class UnsafeSleep {
         Set<BlockPos> placedWalls = new HashSet<>();
         Set<BlockPos> oldWalls = new HashSet<>();
         Set<BlockPos> oldLights = new HashSet<>();
+        List<BlockPos> openings = new ArrayList<>();
         var queue = new ArrayDeque<BlockPos>();
         queue.add(bed.above());
         boolean light = false;
@@ -216,6 +229,35 @@ public final class UnsafeSleep {
         boolean built = recognized.size() >= 8;
         boolean bright = level.getBrightness(LightLayer.BLOCK, bed.above()) >= 4;
         boolean safe = enclosed && built && light && bright;
+        if (escaped) {
+            for (BlockPos pos : visited) {
+                if (!level.hasChunkAt(pos) || Math.abs(pos.getX() - bed.getX()) > horizontalRadius
+                    || Math.abs(pos.getZ() - bed.getZ()) > horizontalRadius || pos.getY() > bed.getY() + heightAbove
+                    || pos.getY() < bed.getY() - depthBelow || level.getBlockState(pos).isCollisionShapeFullBlock(level, pos)) {
+                    continue;
+                }
+                boolean candidate = false;
+                for (Direction direction : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)) {
+                    BlockPos first = pos.relative(direction);
+                    BlockPos second = pos.relative(direction.getOpposite());
+                    if (level.hasChunkAt(first) && level.hasChunkAt(second)
+                        && !wall(level, first, direction) && !wall(level, second, direction.getOpposite())) {
+                        candidate = true;
+                        break;
+                    }
+                }
+                int solidNeighbors = 0;
+                for (Direction direction : Direction.values()) {
+                    BlockPos neighbor = pos.relative(direction);
+                    if (level.hasChunkAt(neighbor) && wall(level, neighbor, direction)) {
+                        solidNeighbors++;
+                    }
+                }
+                if (candidate && solidNeighbors >= 3 && openings.size() < 64) {
+                    openings.add(pos.immutable());
+                }
+            }
+        }
         if (safe) {
             for (BlockPos pos : oldWalls) {
                 data.placed(pos);
@@ -225,14 +267,23 @@ public final class UnsafeSleep {
             }
         }
         return new ShelterReport(enclosed, built, light && bright, safe,
-            new BlockPos(minX, minY, minZ), new BlockPos(maxX, maxY, maxZ));
+            new BlockPos(minX, minY, minZ), new BlockPos(maxX, maxY, maxZ), List.copyOf(openings));
     }
 
-    public record ShelterReport(boolean enclosed, boolean built, boolean lit, boolean safe, BlockPos minimum, BlockPos maximum) {
+    public record ShelterReport(
+        boolean enclosed,
+        boolean built,
+        boolean lit,
+        boolean safe,
+        BlockPos minimum,
+        BlockPos maximum,
+        List<BlockPos> openings
+    ) {
     }
 
     private static boolean constructedBlock(BlockState state) {
-        if (state.is(BlockTags.PLANKS) || state.is(BlockTags.WOOL) || state.getBlock() instanceof DoorBlock) {
+        if (state.is(BlockTags.PLANKS) || state.is(BlockTags.WOOL)
+            || state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock) {
             return true;
         }
         String name = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();

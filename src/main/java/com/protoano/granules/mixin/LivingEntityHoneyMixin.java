@@ -2,13 +2,10 @@ package com.protoano.granules.mixin;
 
 import com.protoano.granules.GranulesMod;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -45,14 +42,6 @@ public abstract class LivingEntityHoneyMixin {
 			return;
 		}
 		entity.moveRelative(speed, input);
-	}
-
-	@Redirect(
-		method = "baseTick",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isEyeInFluid(Lnet/minecraft/tags/TagKey;)Z")
-	)
-	private boolean granules$treatHoneyAsDrownableFluid(LivingEntity entity, TagKey<Fluid> fluidTag) {
-		return entity.isEyeInFluid(fluidTag) || (fluidTag == FluidTags.WATER && entity.isEyeInFluid(GranulesMod.HONEY_TAG));
 	}
 
 	@Inject(method = "tick", at = @At("TAIL"))
